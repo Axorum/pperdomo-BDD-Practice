@@ -13,6 +13,12 @@ When('I log in with user {string} and password {string}', async function (userna
     await this.loginPage.login();
 });
 
+When('I log in with a {userType} user', async function (userType) {
+    await this.loginPage.setUsername(userType.username);
+    await this.loginPage.setPassword(userType.password);
+    await this.loginPage.login();
+});
+
 Then('I see the error {string}', async function (message) {
   expect(await this.loginPage.getErrorMessage()).to.contain(message);
 });
