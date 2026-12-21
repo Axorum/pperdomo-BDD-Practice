@@ -18,7 +18,7 @@ test.describe('Upload workflows', () => {
 
         await expect(page.getByText('File Uploaded!')).toBeVisible();
 
-        await expect(page.locator('#uploaded-files')).toHaveText(`${filename} mondongo`);
+        await expect(page.locator('#uploaded-files')).toHaveText(`${filename}`);
 
     });
 
