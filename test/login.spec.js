@@ -17,12 +17,12 @@ describe('Check incorrect Login page scenarios', () => {
 
     describe('Check incorrect password', () => {
 
-        let AuthPage;
+        let loginPage;
 
         beforeEach(async () => {
             page = await browser.newPage();
             await page.goto('https://the-internet.herokuapp.com/login');
-            AuthPage = new LoginPage(page);
+            loginPage = new LoginPage(page);
         });
 
         afterEach(async () => {
@@ -31,10 +31,10 @@ describe('Check incorrect Login page scenarios', () => {
         
         for (const testCase of invalidLoginCases) {
             it(`Show Errors: ${testCase.name}`, async () => {
-                await AuthPage.setUsername(testCase.username);
-                await AuthPage.setPassword(testCase.password);
-                await AuthPage.login();
-                expect(await AuthPage.getErrorMessage()).to.contain(testCase.expected);
+                await loginPage.setUsername(testCase.username);
+                await loginPage.setPassword(testCase.password);
+                await loginPage.login();
+                expect(await loginPage.getErrorMessage()).to.contain(testCase.expected);
             });
         }
         
