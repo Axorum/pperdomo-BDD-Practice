@@ -28,6 +28,7 @@ describe('Check incorrect Login page scenarios', () => {
         afterEach(async () => {
             await page.close();
         });
+        
         for (const testCase of invalidLoginCases) {
             it(`Show Errors: ${testCase.name}`, async () => {
                 await AuthPage.setUsername(testCase.username);
@@ -35,7 +36,7 @@ describe('Check incorrect Login page scenarios', () => {
                 await AuthPage.login();
                 expect(await AuthPage.getErrorMessage()).to.contain(testCase.expected);
             });
-        };
+        }
         
     });
 });
